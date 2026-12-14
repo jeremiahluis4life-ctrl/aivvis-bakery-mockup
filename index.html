@@ -110,7 +110,7 @@ section{position:relative}
 .hdr.is-solid .hdr__in{background:rgba(250,244,236,.74);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);color:var(--ink);border-color:rgba(255,255,255,.75);box-shadow:0 14px 34px -20px rgba(43,26,20,.45)}
 .logo{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
 .logo b{font:400 29px/.9 var(--serif);letter-spacing:-.01em}
-.logo small{font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.66;margin-top:6px}
+.logo small{font:600 11px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;opacity:.66;margin-top:6px}
 .nav{position:relative;display:flex;align-items:center;gap:2px}
 .nav__hl{position:absolute;top:50%;left:0;height:42px;width:0;border-radius:999px;background:currentColor;opacity:0;transform:translateY(-50%);transition:transform 380ms var(--spring),width 380ms var(--spring),opacity 200ms;pointer-events:none}
 .nav a.nl{position:relative;z-index:1;padding:11px 16px;text-decoration:none;font-weight:500;font-size:15px;border-radius:999px}
@@ -361,12 +361,12 @@ section{position:relative}
 .foot__cols p.h{font-size:14px;color:var(--band-muted);margin-bottom:10px}
 .foot__cols a{display:block;width:fit-content;text-decoration:none;padding:6px 0;transition:opacity 200ms}
 .foot__cols a:hover{opacity:.7}
-.mark{display:flex;justify-content:center;align-items:start;font:400 clamp(100px,25vw,360px)/.78 var(--serif);letter-spacing:-.02em;margin-top:12px;color:var(--accent);user-select:none;height:1.05em}
+.mark{display:flex;justify-content:center;align-items:start;font:400 clamp(100px,25vw,360px)/.78 var(--serif);letter-spacing:-.02em;margin-top:12px;color:#d65a6e;user-select:none;height:1.05em}
 .mark span{display:block;margin-right:-.05em;transform-origin:top;transform:scaleY(var(--s,1));transition:transform 120ms linear}
 .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--band-muted);padding-top:22px;border-top:1px solid rgba(246,235,223,.14)}
 
 /* ---------- floating WhatsApp (desktop) + bottom morph nav (mobile) ---------- */
-.fab{position:fixed;right:24px;bottom:24px;z-index:45;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#1f8f4e;color:#fff;box-shadow:0 14px 30px -12px rgba(16,90,48,.75);transform:scale(.4);opacity:0;pointer-events:none;transition:transform 420ms var(--spring),opacity 200ms}
+.fab{position:fixed;right:24px;bottom:24px;z-index:45;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#18743f;color:#fff;box-shadow:0 14px 30px -12px rgba(0,0,0,.4);transform:scale(.4);opacity:0;pointer-events:none;transition:transform 420ms var(--spring),opacity 200ms}
 .fab.on{transform:none;opacity:1;pointer-events:auto}
 .fab:active{transform:scale(.92)}
 .fab svg{width:28px;height:28px}
@@ -443,7 +443,7 @@ section{position:relative}
   .bnav__menu i::before{top:0}.bnav__menu i::after{top:8px}
   .bnav.is-open .bnav__menu i::before{top:4px;transform:rotate(45deg)}
   .bnav.is-open .bnav__menu i::after{top:4px;transform:rotate(-45deg)}
-  .bnav__bar .btn{flex:1;--h:48px;justify-content:center;font-size:16px;padding:0 8px;background:#1f8f4e;box-shadow:none}
+  .bnav__bar .btn{flex:1;--h:48px;justify-content:center;font-size:16px;padding:0 8px;background:#18743f;box-shadow:none}
   .bnav__bar .btn__ico{width:34px;height:34px}
 }
 @media (max-width:560px){
@@ -651,7 +651,7 @@ section{position:relative}
         <div class="sum" aria-live="polite">
           <dl id="sum"></dl>
           <div class="sum__acts">
-            <button type="submit" class="btn btn--primary" style="background:#1f8f4e;box-shadow:0 10px 24px -12px rgba(16,90,48,.7)"><span class="btn__roll"><span>Send on WhatsApp</span><span aria-hidden="true">Send on WhatsApp</span></span><span class="btn__ico"><svg><use href="#i-wa"/></svg></span></button>
+            <button type="submit" class="btn btn--primary" style="background:#18743f;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)"><span class="btn__roll"><span>Send on WhatsApp</span><span aria-hidden="true">Send on WhatsApp</span></span><span class="btn__ico"><svg><use href="#i-wa"/></svg></span></button>
             <button type="button" class="chip" id="copy" style="min-height:52px;padding:0 18px">Copy order</button>
           </div>
           <p class="sum__note">Nothing is paid here. Aivvi's confirms the price and any deposit on WhatsApp.</p>

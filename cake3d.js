@@ -145,7 +145,7 @@ const crumbGeo = new THREE.BoxGeometry(1, 1, 1);
 const root = new THREE.Group(); scene.add(root);
 const standG = new THREE.Group(), cakeG = new THREE.Group();
 root.add(standG, cakeG); cakeG.position.y = STAND_H;
-let owned = [], standOwned = [], prev = null, fit = { dist:6, y:1 }, tilt = 0;
+let owned = [], standOwned = [], prev = null, fit = null, tilt = 0;
 
 const own = (list, m) => { list.push(m); return m; };
 const shadowed = m => { m.castShadow = m.receiveShadow = true; return m; };
@@ -243,7 +243,7 @@ const stepSpring = (s, dt) => { s.v += ((1 - s.x) * 170 - s.v * 16) * dt; s.x +=
 let want = { dist:6, y:1 }, first = true, lift = 0;
 
 function resize() {
-  const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+  const w = host.clientWidth, h = host.clientHeight; if (!w || !h || !fit) return;   // no aim until the cake exists, or the camera gets NaN for good
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   const tv = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   want = { dist:Math.max(fit.h / 2 / tv, fit.w / 2 / (tv * camera.aspect)) * 1.45, y:fit.h * .45 };
@@ -256,11 +256,12 @@ new ResizeObserver(resize).observe(host);
 
 const clock = new THREE.Clock();
 function frame() {
+  if (!fit) return;
   const dt = Math.min(clock.getDelta(), 1 / 30);
   for (const s of Object.values(spr)) stepSpring(s, dt);
   cakeG.scale.set(spr.xz.x, spr.y.x, spr.xz.x); standG.scale.set(spr.xz.x, 1, spr.xz.x);
   // phones: a settings sheet can cover the bottom of the view (data-lift, px); pull back and shift up so the cake sits above it
-  const h = host.clientHeight, L = Math.min(+stage.dataset.lift || 0, h * .6), zoom = h / (h - L);
+  const h = host.clientHeight || 1, L = Math.min(+stage.dataset.lift || 0, h * .6), zoom = h / (h - L);
   lift += (L - lift) * .12;
   if (lift > .5) camera.setViewOffset(host.clientWidth, h, 0, lift / 2, host.clientWidth, h); else if (camera.view?.enabled) camera.clearViewOffset();
   controls.target.y += (want.y - controls.target.y) * .08;                    // ease camera to fit a taller or wider cake
@@ -278,5 +279,6 @@ new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? f
 
 let last = '';
 const apply = d => { const k = JSON.stringify(d); if (d && k !== last) { last = k; buildCake(d); } };   // dates etc. also re-render the page
-Promise.all([document.fonts?.load('120px "Great Vibes"')]).finally(() => apply(window.__cake));
+apply(window.__cake);                                                         // build now; redraw the writing once its script font arrives
+document.fonts?.load('120px "Great Vibes"').then(() => { if (window.__cake?.msg) { last = ''; apply(window.__cake); } });
 document.addEventListener('cake', e => apply(e.detail));
